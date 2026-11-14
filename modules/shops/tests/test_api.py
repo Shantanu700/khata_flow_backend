@@ -77,3 +77,10 @@ def test_shop_photo_and_another_shops_party(api, shop, media, django_user_model)
     other = Shop.objects.create(owner=django_user_model.objects.create_user("other", password="x"), name="Other")
     stranger = other.parties.create(name="Stranger")
     assert api.get(f"/api/v1/parties/{stranger.pk}/photo/").status_code == 404
+
+
+@pytest.mark.django_db
+def test_health_needs_no_token():
+    response = APIClient().get("/health/")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}

@@ -8,6 +8,7 @@ services:
     dockerfilePath: ./docker/prod/Dockerfile
     dockerContext: .
     autoDeployTrigger: commit
+    healthCheckPath: /health/
     envVars:
       - key: DEBUG
         value: "0"
