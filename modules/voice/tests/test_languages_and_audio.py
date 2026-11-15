@@ -54,11 +54,15 @@ def test_reply_and_speech_follow_the_command_language(api, sharma, credit, monke
     spoken = []
     monkeypatch.setattr(FakeTTS, "synthesize", lambda self, text, language: spoken.append(language) or b"RIFF")
     body = api.post("/api/v1/voice/text-commands/", {"text": "x", "language": "en-IN"}, format="json").json()
-    assert body["language"] == "en-IN" and spoken == ["en-IN"]
+    assert body["language"] == "en-IN" and spoken == []
+    audio = f"/api/v1/voice/commands/{body['id']}/audio/"
+    assert api.get(audio).status_code == 200 and api.get(audio).status_code == 200
+    assert spoken == ["en-IN"]
     assert body["response_text"] == responses.catalog("en-IN")["credit_added"].format(
         name="Sharma ji", amount="₹500", balance=responses.catalog("en-IN")["balance.owing"].format(amount="₹500")
     )
-    api.post("/api/v1/voice/text-commands/", {"text": "x", "language": "hi-Latn"}, format="json")
+    body = api.post("/api/v1/voice/text-commands/", {"text": "x", "language": "hi-Latn"}, format="json").json()
+    api.get(f"/api/v1/voice/commands/{body['id']}/audio/")
     assert spoken[-1] == "hi-IN"
 
 

@@ -220,7 +220,7 @@ class ReplyAudioAV(BaseAV):
     @extend_schema(responses={(200, "audio/wav"): OpenApiTypes.BINARY})
     def get(self, request, pk: int):
         command = get_object_or_404(VoiceCommand, pk=pk, shop=shop_for(request.user))
-        if not command.response_audio:
+        if not pipeline.speak(command):
             raise Http404
         response = FileResponse(command.response_audio.open("rb"), content_type="audio/wav")
         response["Cache-Control"] = "private, max-age=3600"
