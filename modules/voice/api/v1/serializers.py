@@ -76,8 +76,8 @@ class VoiceCommandSerializer(BaseSerializer):
         read_only_fields = fields
 
     def get_response_audio_url(self, command: VoiceCommand) -> str | None:
-        "The authenticated reply-audio endpoint (never a public media URL)."
-        if not command.response_audio:
+        "The authenticated reply-audio endpoint (never a public media URL); the audio is made when first fetched."
+        if not command.response_text:
             return None
         request = self.context.get("request")
         url = f"/api/v1/voice/commands/{command.pk}/audio/"

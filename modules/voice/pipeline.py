@@ -429,23 +429,31 @@ def _stages(command: VoiceCommand, timings: Timings, stages) -> None:
         log.exception("voice command %s crashed", command.pk)
         _fail(command, "INTERNAL_ERROR", responses.fallback(), type(exc).__name__)
     try:
-        _speak(command, timings)
+        # A new reply: whatever audio an earlier one had is stale, and speak() makes this one's on first play.
+        command.response_audio = None
+        command.timings_ms.pop("tts", None)
         _save(command)
     except Cancelled:
         pass
 
 
-def _speak(command: VoiceCommand, timings: Timings) -> None:
+def speak(command: VoiceCommand) -> bool:
+    "The reply's audio, made on first play only, so a muted reply never calls TTS. False when there is none."
+    if command.response_audio:
+        return True
     if not command.response_text:
-        return
+        return False
+    start = time.perf_counter()
     try:
-        with timings("tts"):
-            audio = get_tts().synthesize(responses.for_speech(command.response_text), voice_language(command.language))
+        audio = get_tts().synthesize(responses.for_speech(command.response_text), voice_language(command.language))
     except ProviderError as exc:
         log.warning("tts for command %s failed: %s", command.pk, exc)
-        command.error_detail = f"{command.error_detail} tts:{exc.code}".strip()
-        return
+        return False
+    command.timings_ms["tts"] = round((time.perf_counter() - start) * 1000)
     command.response_audio.save(f"{command.pk}.wav", ContentFile(audio), save=False)
+    # Not updated_at: the app keys its cached audio URL on it.
+    command.save(update_fields=["response_audio", "timings_ms"])
+    return True
 
 
 # Beyond each language's own Yes/No labels: what shopkeepers also type or say.

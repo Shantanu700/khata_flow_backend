@@ -67,7 +67,7 @@ def test_add_credit_writes_entry_and_speaks(api, llm, sharma):
     assert body["response_text"] == "Theek hai. Sharma ji ka ₹500 udhaar likh diya. Ab kul baaki ₹500 hai."
     assert body["entry"]["kind"] == EntryKind.CREDIT_GIVEN and body["entry"]["amount"] == 500
     assert body["response_audio_url"].endswith(f"/api/v1/voice/commands/{body['id']}/audio/")
-    assert set(body["timings_ms"]) == {"intent", "resolve", "commit", "tts"}
+    assert set(body["timings_ms"]) == {"intent", "resolve", "commit"}
 
 
 def test_record_payment(api, llm, shop, sharma):
@@ -328,7 +328,7 @@ def test_progress_streams_each_stage_then_the_command(api, llm, sharma):
     assert response["Content-Type"] == "application/x-ndjson"
     events = [json.loads(line) for line in b"".join(response.streaming_content).decode().splitlines()]
     assert events[0] == {"id": events[-1]["command"]["id"]}
-    assert [e["stage"] for e in events[1:-1]] == ["intent", "resolve", "commit", "tts"]
+    assert [e["stage"] for e in events[1:-1]] == ["intent", "resolve", "commit"]
     assert all(isinstance(e["ms"], int) for e in events[1:-1])
     assert events[-1]["command"]["stage"] == CommandStatus.ANSWERED
     assert events[-1]["command"]["response_text"] == "Sharma ji ka koi baaki nahi hai."
@@ -351,7 +351,7 @@ def test_progress_streams_line_by_line_under_asgi(llm, shop, sharma):
         return [json.loads(chunk) async for chunk in response.streaming_content]
 
     events = async_to_sync(stream)()
-    assert [e.get("stage") for e in events[1:-1]] == ["intent", "resolve", "commit", "tts"]
+    assert [e.get("stage") for e in events[1:-1]] == ["intent", "resolve", "commit"]
     assert events[-1]["command"]["response_text"] == "Sharma ji ka koi baaki nahi hai."
 
 
