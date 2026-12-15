@@ -4,14 +4,17 @@ KhataFlow is a voice-first shop book for Indian kirana merchants. The shopkeeper
 
 Built for Gnani AI's Great Indian AI Internship Challenge.
 
-**Two repos.** This is the API (Django, voice pipeline, ledger). The web app is in
-[khata_flow_frontend](https://github.com/Shantanu700/khata_flow_frontend) (Next.js). Clone both side by side:
+**Two repos.** This is the API (Django, voice pipeline, ledger). The web app (Next.js) and the Android app (Expo)
+are in [khata_flow_apps](https://github.com/Shantanu700/khata_flow_apps), with screenshots and the APK download.
+Clone both side by side:
 
 ```bash
 mkdir KhataFlow && cd KhataFlow
 git clone https://github.com/Shantanu700/khata_flow_backend.git backend
-git clone https://github.com/Shantanu700/khata_flow_frontend.git frontend
+git clone https://github.com/Shantanu700/khata_flow_apps.git
 ```
+
+The old web-only repo, [khata_flow_frontend](https://github.com/Shantanu700/khata_flow_frontend), is archived.
 
 ## Quick start: one command
 
@@ -196,7 +199,7 @@ uv run uvicorn config.asgi:application --host 0.0.0.0 --port 8001 --lifespan off
 Needs [Bun](https://bun.sh). In a new terminal:
 
 ```bash
-cd ../frontend
+cd ../khata_flow_apps/apps/web
 cp .env.example .env.local      # KHATAFLOW_API_URL=https://localhost:8000
 bun install
 bun run gen:api                 # typed API client in lib/client, from https://localhost:8000/api/schema/

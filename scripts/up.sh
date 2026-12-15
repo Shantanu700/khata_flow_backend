@@ -2,14 +2,14 @@
 # The whole KhataFlow stack in one command: the API in Docker with the two demo shops, then the web app with
 # its typed API client generated from the running API.
 #
-#   ./scripts/up.sh                       # from this repo; expects the frontend repo at ../frontend
-#   FRONTEND_DIR=~/code/khata_flow_frontend ./scripts/up.sh
+#   ./scripts/up.sh                       # from this repo; expects the web app at ../khata_flow_apps/apps/web
+#   FRONTEND_DIR=~/code/khata_flow_apps/apps/web ./scripts/up.sh
 #   NO_FRONTEND=1 ./scripts/up.sh         # API only
 #
 # Safe to rerun: it keeps an existing .env, certificates, database and demo data.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-FRONTEND_DIR="${FRONTEND_DIR:-../frontend}"
+FRONTEND_DIR="${FRONTEND_DIR:-../khata_flow_apps/apps/web}"
 export COMPOSE_FILE=docker/nonprod/docker-compose.yml
 
 need() { command -v "$1" >/dev/null 2>&1 || { echo "KhataFlow needs $1: $2" >&2; exit 1; }; }
@@ -72,8 +72,8 @@ EOF
 
 if [ -n "${NO_FRONTEND:-}" ]; then exit 0; fi
 if [ ! -d "$FRONTEND_DIR" ]; then
-  echo "4/5  Web app skipped: no frontend repo at $FRONTEND_DIR."
-  echo "     git clone https://github.com/Shantanu700/khata_flow_frontend.git $FRONTEND_DIR, then rerun."
+  echo "4/5  Web app skipped: no web app at $FRONTEND_DIR."
+  echo "     git clone https://github.com/Shantanu700/khata_flow_apps.git next to this repo, then rerun."
   exit 0
 fi
 echo "4/5  Web app packages and API client"
