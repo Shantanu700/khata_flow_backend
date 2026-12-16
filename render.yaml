@@ -37,6 +37,13 @@ services:
         sync: false
       - key: LLM_API_KEY
         sync: false
+      # Firebase service-account JSON (pushes) and the cron Worker's shared secret
+      - key: FCM_SERVICE_ACCOUNT
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+      - key: WEB_APP_URL
+        value: https://app.khataflow.workers.dev
       - key: DEFAULT_LANGUAGE
         value: en-IN
       - key: STT_PROVIDER

@@ -478,5 +478,19 @@
   "bolo.placeholder": "बोला किंवा लिहा…",
   "bolo.step.done": "झालं",
   "bolo.step.running": "चालू आहे",
-  "bolo.step.waiting": "थांबलंय"
+  "bolo.step.waiting": "थांबलंय",
+  "notify.title": "सूचना",
+  "notify.markAll": "सर्व वाचले",
+  "notify.empty": "अजून कोणतीही सूचना नाही. आठवण आणि रोजचा हिशोब इथे दिसेल.",
+  "notify.enable": "सूचना चालू करा",
+  "notify.LOW_STOCK.title": "कमी स्टॉक",
+  "notify.LOW_STOCK.body": "{count} वस्तू कमी उरल्या आहेत: {items}",
+  "notify.ATTENDANCE.title": "हजेरी लागली नाही",
+  "notify.ATTENDANCE.body": "आज तुमच्या {count} स्टाफची हजेरी लागली नाही.",
+  "notify.DAY_SUMMARY.title": "आजचा हिशोब",
+  "notify.DAY_SUMMARY.body": "उधारी दिली {credit} · वसुली झाली {payment} · {items} वस्तू आल्या-गेल्या",
+  "notify.SALARY_DUE.title": "पगार बाकी",
+  "notify.SALARY_DUE.body": "{count} स्टाफचा मागच्या महिन्याचा {total} पगार बाकी आहे.",
+  "notify.COLLECT_PAYMENTS.title": "वसुली करा",
+  "notify.COLLECT_PAYMENTS.body": "{count} ग्राहकांकडे {total} बाकी आहेत, 30+ दिवस काहीच दिले नाही."
 }

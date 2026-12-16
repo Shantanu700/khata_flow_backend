@@ -478,5 +478,19 @@
   "bolo.placeholder": "Speak or type…",
   "bolo.step.done": "done",
   "bolo.step.running": "in progress",
-  "bolo.step.waiting": "waiting"
+  "bolo.step.waiting": "waiting",
+  "notify.title": "Notifications",
+  "notify.markAll": "Mark all as read",
+  "notify.empty": "No notifications yet. Reminders and daily summaries will show here.",
+  "notify.enable": "Turn on notifications",
+  "notify.LOW_STOCK.title": "Low stock",
+  "notify.LOW_STOCK.body": "Running low ({count}): {items}",
+  "notify.ATTENDANCE.title": "Attendance not marked",
+  "notify.ATTENDANCE.body": "No attendance marked today. Staff: {count}",
+  "notify.DAY_SUMMARY.title": "Today's summary",
+  "notify.DAY_SUMMARY.body": "Credit given {credit} · Received {payment} · {items} items moved",
+  "notify.SALARY_DUE.title": "Salary due",
+  "notify.SALARY_DUE.body": "Last month's salary still unpaid: {total} · Staff: {count}",
+  "notify.COLLECT_PAYMENTS.title": "Collect payments",
+  "notify.COLLECT_PAYMENTS.body": "Unpaid for 30+ days: {total} · Customers: {count}"
 }

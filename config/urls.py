@@ -24,6 +24,7 @@ urlpatterns = [
     path("api/v1/", include("modules.ledger.api.v1.urls")),
     path("api/v1/voice/", include("modules.voice.api.v1.urls")),
     path("api/v1/i18n/", include("modules.i18n.api.v1.urls")),
+    path("api/v1/notifications/", include("modules.notifications.api.v1.urls")),
 ]
 
 # Media (recordings and reply audio) is never served directly: reply audio goes through

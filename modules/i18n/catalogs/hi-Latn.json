@@ -478,5 +478,19 @@
   "bolo.placeholder": "Boliye ya likhiye…",
   "bolo.step.done": "ho gaya",
   "bolo.step.running": "chal raha hai",
-  "bolo.step.waiting": "intezaar mein"
+  "bolo.step.waiting": "intezaar mein",
+  "notify.title": "Soochnaayein",
+  "notify.markAll": "Sab padh liya",
+  "notify.empty": "Abhi koi soochna nahi. Yaad-dihaani aur roz ka hisaab yahan dikhega.",
+  "notify.enable": "Soochnaayein chaalu karein",
+  "notify.LOW_STOCK.title": "Kam stock",
+  "notify.LOW_STOCK.body": "{count} saamaan kam bache hain: {items}",
+  "notify.ATTENDANCE.title": "Haazri nahi lagi",
+  "notify.ATTENDANCE.body": "Aaj aapke {count} staff ki haazri nahi lagi.",
+  "notify.DAY_SUMMARY.title": "Aaj ka hisaab",
+  "notify.DAY_SUMMARY.body": "Udhaar diya {credit} · Vasooli hui {payment} · {items} saamaan aaye-gaye",
+  "notify.SALARY_DUE.title": "Tankhwah baaki",
+  "notify.SALARY_DUE.body": "{count} staff ki pichhle mahine ki {total} tankhwah baaki hai.",
+  "notify.COLLECT_PAYMENTS.title": "Vasooli karein",
+  "notify.COLLECT_PAYMENTS.body": "{count} grahakon par {total} baaki hai, 30+ din se kuch nahi diya."
 }

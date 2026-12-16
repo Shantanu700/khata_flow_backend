@@ -20,6 +20,7 @@ from base.enums import Status
 from base.views import BaseAV, BaseViewSet
 from modules.ledger import services as ledger
 from modules.ledger.choices import CUSTOMER_MONEY_KINDS
+from modules.notifications.models import Device
 from modules.shops import photos
 from modules.shops.api.v1.serializers import (
     AttendanceSerializer,
@@ -263,11 +264,12 @@ class RegisterAV(BaseAV):
 
 
 class LogoutAV(BaseAV):
-    "Delete the caller's token: every client using it is signed out."
+    "Delete the caller's token: every client using it is signed out, so their push tokens go too."
 
     @extend_schema(request=None, responses={201: OpenApiTypes.OBJECT})
     def post(self, request):
         Token.objects.filter(user=request.user).delete()
+        Device.objects.filter(shop__owner=request.user).delete()
         return self.success("Signed out.")
 
 

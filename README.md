@@ -132,6 +132,8 @@ Then fill in `.env`:
 | `DEMO_PASSWORD` | the password the two demo shops will get |
 | `GNANI_API_KEY` | from https://app.gnani.ai; needed for speech-to-text and voice replies |
 | `LLM_API_KEY` | from https://console.groq.com/keys; needed for voice and typed commands |
+| `FCM_SERVICE_ACCOUNT` | optional: a Firebase service-account key's JSON, for push notifications |
+| `CRON_SECRET` | optional: lets `POST /api/v1/notifications/run/` (with header `X-Cron-Secret`) create the due notifications |
 
 Without the two API keys everything except voice and typed commands still works.
 
@@ -174,7 +176,7 @@ DATABASE_URL=postgres://khaataflow:khaataflow@localhost:5432/khaataflow
 
 ```bash
 uv sync                                                # creates .venv with the API and dev tools
-uv run python manage.py makemigrations shops ledger voice   # migrations are generated, not committed
+uv run python manage.py makemigrations shops ledger voice notifications   # migrations are generated, not committed
 uv run python manage.py migrate
 uv run python manage.py group_old_commands             # files commands made before chats into chats (once)
 uv run python manage.py seed_demo
