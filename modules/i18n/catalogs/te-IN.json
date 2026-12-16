@@ -478,5 +478,19 @@
   "bolo.placeholder": "మాట్లాడండి లేదా రాయండి…",
   "bolo.step.done": "అయింది",
   "bolo.step.running": "జరుగుతోంది",
-  "bolo.step.waiting": "వేచి ఉంది"
+  "bolo.step.waiting": "వేచి ఉంది",
+  "notify.title": "నోటిఫికేషన్లు",
+  "notify.markAll": "అన్నీ చదివాను",
+  "notify.empty": "ఇంకా నోటిఫికేషన్లు లేవు. గుర్తుచేతలు, రోజువారీ లెక్క ఇక్కడ కనిపిస్తాయి.",
+  "notify.enable": "నోటిఫికేషన్లు ఆన్ చేయండి",
+  "notify.LOW_STOCK.title": "తక్కువ స్టాక్",
+  "notify.LOW_STOCK.body": "{count} సరుకులు తక్కువగా ఉన్నాయి: {items}",
+  "notify.ATTENDANCE.title": "హాజరు వేయలేదు",
+  "notify.ATTENDANCE.body": "ఈరోజు మీ {count} స్టాఫ్ హాజరు వేయలేదు.",
+  "notify.DAY_SUMMARY.title": "ఈరోజు లెక్క",
+  "notify.DAY_SUMMARY.body": "అప్పు ఇచ్చింది {credit} · వసూలైంది {payment} · {items} సరుకులు వచ్చి-పోయాయి",
+  "notify.SALARY_DUE.title": "జీతం బాకీ",
+  "notify.SALARY_DUE.body": "{count} స్టాఫ్‌కు గత నెల {total} జీతం బాకీ ఉంది.",
+  "notify.COLLECT_PAYMENTS.title": "వసూలు చేయండి",
+  "notify.COLLECT_PAYMENTS.body": "{count} కస్టమర్లు {total} ఇవ్వాలి, 30+ రోజులుగా ఏమీ ఇవ్వలేదు."
 }

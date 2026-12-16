@@ -22,4 +22,4 @@ USER app
 # Migrations are generated, not committed, so every start generates them before migrating (see docker/prod/README.md).
 # --forwarded-allow-ips: only Render's proxy reaches this port, so its X-Forwarded-Proto is trusted.
 # No access log: the live-transcript ticket travels in the WebSocket URL.
-CMD ["sh", "-c", "python manage.py makemigrations shops ledger voice && python manage.py migrate --noinput && exec uvicorn config.asgi:application --host 0.0.0.0 --port ${PORT:-10000} --lifespan off --no-access-log --proxy-headers --forwarded-allow-ips '*'"]
+CMD ["sh", "-c", "python manage.py makemigrations shops ledger voice notifications && python manage.py migrate --noinput && exec uvicorn config.asgi:application --host 0.0.0.0 --port ${PORT:-10000} --lifespan off --no-access-log --proxy-headers --forwarded-allow-ips '*'"]

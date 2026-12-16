@@ -478,5 +478,19 @@
   "bolo.placeholder": "বলুন বা লিখুন…",
   "bolo.step.done": "হয়ে গেছে",
   "bolo.step.running": "চলছে",
-  "bolo.step.waiting": "অপেক্ষায়"
+  "bolo.step.waiting": "অপেক্ষায়",
+  "notify.title": "বিজ্ঞপ্তি",
+  "notify.markAll": "সব পড়া হয়েছে",
+  "notify.empty": "এখনও কোনো বিজ্ঞপ্তি নেই। রিমাইন্ডার আর রোজের হিসাব এখানে দেখাবে।",
+  "notify.enable": "বিজ্ঞপ্তি চালু করুন",
+  "notify.LOW_STOCK.title": "কম স্টক",
+  "notify.LOW_STOCK.body": "{count}টি জিনিস কম আছে: {items}",
+  "notify.ATTENDANCE.title": "হাজিরা হয়নি",
+  "notify.ATTENDANCE.body": "আজ আপনার {count} জন স্টাফের হাজিরা দেওয়া হয়নি।",
+  "notify.DAY_SUMMARY.title": "আজকের হিসাব",
+  "notify.DAY_SUMMARY.body": "বাকি দেওয়া {credit} · আদায় হল {payment} · {items}টি জিনিস আসা-যাওয়া",
+  "notify.SALARY_DUE.title": "বেতন বাকি",
+  "notify.SALARY_DUE.body": "{count} জন স্টাফের গত মাসের {total} বেতন বাকি।",
+  "notify.COLLECT_PAYMENTS.title": "টাকা আদায় করুন",
+  "notify.COLLECT_PAYMENTS.body": "{count} জন খদ্দেরের কাছে {total} বাকি, ৩০+ দিন কিছু দেননি।"
 }

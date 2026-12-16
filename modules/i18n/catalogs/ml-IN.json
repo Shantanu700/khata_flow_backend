@@ -478,5 +478,19 @@
   "bolo.placeholder": "പറയൂ അല്ലെങ്കിൽ എഴുതൂ…",
   "bolo.step.done": "കഴിഞ്ഞു",
   "bolo.step.running": "നടക്കുന്നു",
-  "bolo.step.waiting": "കാത്തിരിക്കുന്നു"
+  "bolo.step.waiting": "കാത്തിരിക്കുന്നു",
+  "notify.title": "അറിയിപ്പുകൾ",
+  "notify.markAll": "എല്ലാം വായിച്ചു",
+  "notify.empty": "ഇതുവരെ അറിയിപ്പുകളൊന്നുമില്ല. ഓർമ്മപ്പെടുത്തലുകളും ദിവസത്തെ കണക്കും ഇവിടെ കാണാം.",
+  "notify.enable": "അറിയിപ്പുകൾ ഓണാക്കുക",
+  "notify.LOW_STOCK.title": "കുറഞ്ഞ സ്റ്റോക്ക്",
+  "notify.LOW_STOCK.body": "{count} സാധനങ്ങൾ കുറവാണ്: {items}",
+  "notify.ATTENDANCE.title": "ഹാജർ രേഖപ്പെടുത്തിയില്ല",
+  "notify.ATTENDANCE.body": "ഇന്ന് നിങ്ങളുടെ {count} സ്റ്റാഫിന്റെ ഹാജർ രേഖപ്പെടുത്തിയിട്ടില്ല.",
+  "notify.DAY_SUMMARY.title": "ഇന്നത്തെ കണക്ക്",
+  "notify.DAY_SUMMARY.body": "കടം കൊടുത്തത് {credit} · വരവ് കിട്ടിയത് {payment} · {items} സാധനങ്ങൾ നീങ്ങി",
+  "notify.SALARY_DUE.title": "ശമ്പളം ബാക്കി",
+  "notify.SALARY_DUE.body": "{count} സ്റ്റാഫിന് കഴിഞ്ഞ മാസത്തെ {total} ശമ്പളം ബാക്കിയുണ്ട്.",
+  "notify.COLLECT_PAYMENTS.title": "പണം പിരിക്കുക",
+  "notify.COLLECT_PAYMENTS.body": "{count} കസ്റ്റമർ {total} തരാനുണ്ട്, 30+ ദിവസമായി ഒന്നും തന്നിട്ടില്ല."
 }

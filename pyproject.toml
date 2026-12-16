@@ -9,6 +9,7 @@ dependencies = [
     "django-storages[s3]>=1.14.6",
     "djangorestframework>=3.18.3",
     "drf-spectacular>=0.30.0",
+    "google-auth>=2.63.7",
     "httpx>=0.28.1",
     "psycopg[binary]>=3.3.8",
     "pydantic>=2.14.3",

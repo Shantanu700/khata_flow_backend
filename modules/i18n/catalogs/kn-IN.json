@@ -478,5 +478,19 @@
   "bolo.placeholder": "ಹೇಳಿ ಅಥವಾ ಬರೆಯಿರಿ…",
   "bolo.step.done": "ಆಯ್ತು",
   "bolo.step.running": "ನಡೆಯುತ್ತಿದೆ",
-  "bolo.step.waiting": "ಕಾಯುತ್ತಿದೆ"
+  "bolo.step.waiting": "ಕಾಯುತ್ತಿದೆ",
+  "notify.title": "ಸೂಚನೆಗಳು",
+  "notify.markAll": "ಎಲ್ಲವನ್ನೂ ಓದಿದೆ",
+  "notify.empty": "ಇನ್ನೂ ಯಾವುದೇ ಸೂಚನೆ ಇಲ್ಲ. ನೆನಪಿನೋಲೆ ಮತ್ತು ದಿನದ ಲೆಕ್ಕ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.",
+  "notify.enable": "ಸೂಚನೆಗಳನ್ನು ಆನ್ ಮಾಡಿ",
+  "notify.LOW_STOCK.title": "ಕಡಿಮೆ ಸ್ಟಾಕ್",
+  "notify.LOW_STOCK.body": "{count} ಸಾಮಾನು ಕಡಿಮೆ ಇದೆ: {items}",
+  "notify.ATTENDANCE.title": "ಹಾಜರಿ ಹಾಕಿಲ್ಲ",
+  "notify.ATTENDANCE.body": "ಇಂದು ನಿಮ್ಮ {count} ಸ್ಟಾಫ್ ಹಾಜರಿ ಹಾಕಿಲ್ಲ.",
+  "notify.DAY_SUMMARY.title": "ಇಂದಿನ ಲೆಕ್ಕ",
+  "notify.DAY_SUMMARY.body": "ಸಾಲ ಕೊಟ್ಟಿದ್ದು {credit} · ವಸೂಲಿ ಆಗಿದ್ದು {payment} · {items} ಸಾಮಾನು ಬಂದು-ಹೋಗಿದೆ",
+  "notify.SALARY_DUE.title": "ಸಂಬಳ ಬಾಕಿ",
+  "notify.SALARY_DUE.body": "{count} ಸ್ಟಾಫ್‌ಗೆ ಕಳೆದ ತಿಂಗಳ {total} ಸಂಬಳ ಬಾಕಿ ಇದೆ.",
+  "notify.COLLECT_PAYMENTS.title": "ವಸೂಲಿ ಮಾಡಿ",
+  "notify.COLLECT_PAYMENTS.body": "{count} ಗಿರಾಕಿಗಳಿಂದ {total} ಬಾಕಿ ಇದೆ, 30+ ದಿನಗಳಿಂದ ಏನೂ ಕೊಟ್ಟಿಲ್ಲ."
 }

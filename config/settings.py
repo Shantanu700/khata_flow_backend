@@ -62,6 +62,7 @@ LOCAL_APPS = [
     "modules.ledger",
     "modules.voice",
     "modules.i18n",
+    "modules.notifications",
 ]
 
 # runsslserver: the dev server over HTTPS (docker/nonprod).
@@ -228,4 +229,11 @@ LEDGER_AMOUNT_CAP = int(os.environ.get("LEDGER_AMOUNT_CAP", "50000"))
 CLARIFICATION_TTL_SECONDS = 600
 RESOLVER_AUTO_SCORE = float(os.environ.get("RESOLVER_AUTO_SCORE", "88"))
 RESOLVER_MIN_SCORE = float(os.environ.get("RESOLVER_MIN_SCORE", "70"))
+
+# The Firebase service account's JSON key, whole; empty turns pushes off (the inbox still fills).
+FCM_SERVICE_ACCOUNT = os.environ.get("FCM_SERVICE_ACCOUNT", "")
+# Shared with the cron Worker that calls /api/v1/notifications/run/; empty refuses every call.
+CRON_SECRET = os.environ.get("CRON_SECRET", "")
+# Where a clicked web push opens.
+WEB_APP_URL = os.environ.get("WEB_APP_URL", "https://app.khataflow.workers.dev").rstrip("/")
 RESOLVER_MARGIN = float(os.environ.get("RESOLVER_MARGIN", "8"))
