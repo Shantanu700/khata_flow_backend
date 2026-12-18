@@ -1,0 +1,41 @@
+# Production on our own server, behind the shared Cloudflare tunnel. Run from
+# the backend root:
+#   docker compose -f docker/prod/docker-compose.yml up -d --build
+#
+# Settings come from docker/prod/.env (copy docker/prod/.env.example); after
+# editing it, run the same "up -d" again. The database is Supabase and files
+# are in R2. The container joins db_network, where the tunnel's cloudflared
+# container reaches it as khataflow_prod_web:8000, so no public port is opened.
+name: khataflow-prod
+
+services:
+  # Not called "web": munim's API is "web" on the same network, and a second
+  # service with that name would answer to the same DNS name.
+  khataflow-web:
+    build:
+      context: ../..
+      dockerfile: docker/prod/Dockerfile
+    image: khataflow:prod
+    container_name: khataflow_prod_web
+    env_file:
+      - path: ./.env
+        required: true
+    environment:
+      DEBUG: "0"
+      PORT: "8000"
+    # Local checks only: curl http://127.0.0.1:8030/health/ on the server.
+    ports: ["127.0.0.1:8030:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=5).status==200 else 1)"]
+      interval: 15s
+      timeout: 6s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks: [tunnel]
+
+networks:
+  tunnel:
+    name: db_network
+    external: true
