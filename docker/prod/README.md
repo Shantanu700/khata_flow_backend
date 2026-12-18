@@ -1,23 +1,54 @@
-# Production on Render's free plan
+# Production
+
+## On our server (current)
+
+Since 18 December 2026 the API runs on our own server at https://khataflow-api.playernotk.me, next to munim and LeadFlow. Render suspended its free workspace on 17 December 2026; the Render setup below still works if it's needed again.
+
+`docker-compose.yml` here runs one container, `khataflow_prod_web`, built from the same `Dockerfile`. It joins the external Docker network `db_network`. The server's Cloudflare tunnel (the `cloudflared` container in munim's stack) reaches it there as `khataflow_prod_web:8000` and provides HTTPS and WebSockets, so no port is opened to the internet. The database stays on Supabase and files stay in R2.
+
+1. **Code:** clone this repo on the server.
+2. **Settings:**
+   ```bash
+   cp docker/prod/.env.example docker/prod/.env
+   ```
+   Copy the values from Render's Environment tab, especially `SECRET_KEY` (a new one signs everyone out) and `DATABASE_URL`. The address settings are already set to `khataflow-api.playernotk.me`.
+3. **Start:**
+   ```bash
+   docker compose -f docker/prod/docker-compose.yml up -d --build
+   docker compose -f docker/prod/docker-compose.yml ps    # khataflow-web should become "healthy"
+   curl -s http://127.0.0.1:8030/health/
+   ```
+4. **Tunnel:** add the hostname to the tunnel's `config.yml`, above the final catch-all rule, then restart `cloudflared`:
+   ```yaml
+     - hostname: khataflow-api.playernotk.me
+       service: http://khataflow_prod_web:8000
+   ```
+   In Cloudflare DNS for `playernotk.me`, add a proxied CNAME `khataflow-api` pointing to `<tunnel id>.cfargotunnel.com`.
+
+Each start generates and applies migrations (see Migrations below). Update with `git pull`, then the same `up -d --build`. Logs: `docker compose -f docker/prod/docker-compose.yml logs -f khataflow-web`.
+
+The service is called `khataflow-web`, not `web`: munim's API is `web` on the same network, and two services with one name would share its DNS name.
+
+## On Render's free plan (previous)
 
 The API runs as one Docker web service on Render (free, Singapore). One uvicorn process serves both the REST API and the live-transcript WebSocket. Render provides HTTPS and an `https://<service>.onrender.com` address.
 
 The database is Supabase (free) and photos and voice audio are in Cloudflare R2 (free). The service's own disk is wiped on every deploy, restart and spin-down, so nothing is kept on it.
 
-## What the free plan means
+### What the free plan means
 
 - **Sleeps after 15 minutes without requests.** The next request wakes it, which takes about a minute. A shopkeeper opening the app after a quiet spell waits that long once.
 - **0.1 CPU and 512 MB memory.** Spoken commands are slower than on your machine (ffmpeg and Django share a tenth of a CPU).
 - **750 free hours a month** per workspace: enough for this one service running all month.
 - Render says free instances are not meant for production. Moving to a paid plan later is a dropdown change; nothing else changes.
 
-## 1. Accounts (once)
+### 1. Accounts (once)
 
 - **Supabase**: a new project in **Southeast Asia (Singapore)**, next to the Render service (each request makes several database calls, so the distance adds up). Copy the **Session pooler** connection string (Project > Connect) and add `?sslmode=require` to the end.
 - **Cloudflare R2**: the bucket and token from `.env.example` in the repo root.
 - **Render**: sign up with GitHub and allow it to read `Shantanu700/khata_flow_backend`.
 
-## 2. Create the service
+### 2. Create the service
 
 1. Render dashboard > **New** > **Blueprint** > pick this repo. Render reads `render.yaml` from the repo root.
 2. Render asks for each value marked `sync: false`. Fill in:
@@ -49,7 +80,9 @@ This works while the models stay as they were at the first deploy. **After the f
 
 ## Admin account
 
-Render's free plan has no shell. Create a superuser from your machine against the Supabase database:
+On the server: `docker exec -it khataflow_prod_web python manage.py createsuperuser`.
+
+Render's free plan has no shell. There, create a superuser from your machine against the Supabase database:
 
 ```bash
 docker compose -f docker/nonprod/docker-compose.yml run --rm --no-deps -e DATABASE_URL='<the Supabase string>' web python manage.py createsuperuser
