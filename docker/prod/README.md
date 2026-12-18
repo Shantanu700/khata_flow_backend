@@ -2,7 +2,7 @@
 
 ## On our server (current)
 
-Since 18 December 2026 the API runs on our own server at https://khataflow-api.playernotk.me, next to munim and LeadFlow. Render suspended its free workspace on 17 December 2026; the Render setup below still works if it's needed again.
+Since 18 December 2026 the API runs on our own server at https://khataflow-api.playernotk.me, next to munim and LeadFlow. Render suspended its free workspace on 17 December 2026. The Render service (below) is kept as a standby: it shares the database, R2 and secret key, and comes back when the free hours reset. If it resumes on an older commit, deploy the latest once: `render deploys create srv-dbs5jpmi0phs73c6b500`. Repointing the clients back to it is all a switch takes.
 
 `docker-compose.yml` here runs one container, `khataflow_prod_web`, built from the same `Dockerfile`. It joins the external Docker network `db_network`. The server's Cloudflare tunnel (the `cloudflared` container in munim's stack) reaches it there as `khataflow_prod_web:8000` and provides HTTPS and WebSockets, so no port is opened to the internet. The database stays on Supabase and files stay in R2.
 
@@ -29,7 +29,7 @@ Each start generates and applies migrations (see Migrations below). Update with 
 
 The service is called `khataflow-web`, not `web`: munim's API is `web` on the same network, and two services with one name would share its DNS name.
 
-## On Render's free plan (previous)
+## On Render's free plan (standby)
 
 The API runs as one Docker web service on Render (free, Singapore). One uvicorn process serves both the REST API and the live-transcript WebSocket. Render provides HTTPS and an `https://<service>.onrender.com` address.
 
